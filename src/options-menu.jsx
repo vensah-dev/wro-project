@@ -96,7 +96,6 @@ export function PuppetSettings({serial, transmissionEnabled}) {
   // One angle (0-180) per servo, indexed the same way as SERVO_CHANNELS
   // (0 leftShoulder, 1 rightShoulder, 2 leftElbow, 3 rightElbow, 4 leftHip, 5 rightHip)
   const globalBrightness = useState(100);
-
   const handleBrightnessCommit = (value) => {
     serial.sendLine(value);
   };
@@ -166,9 +165,9 @@ export function PuppetSettings({serial, transmissionEnabled}) {
                 min={0}
                 max={180}
                 value={jointAngles[id]}
-                // onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
-                onMouseUp={(e) => handleBrightnessCommit(String(e.target.value))}
-                onTouchEnd={(e) => handleBrightnessCommit(String(e.target.value))}
+                onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
+                onMouseUp={(e) => handleAngleCommit(id, Number(e.target.value))}
+                onTouchEnd={(e) => handleAngleCommit(id, Number(e.target.value))}
                 disabled={!isConnected}
                 className="w-full accent-blue-400 disabled:opacity-40"
               />
@@ -187,9 +186,9 @@ export function PuppetSettings({serial, transmissionEnabled}) {
               min={0}
               max={100}
               value={globalBrightness}
-              onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
-              onMouseUp={(e) => handleAngleCommit(id, Number(e.target.value))}
-              onTouchEnd={(e) => handleAngleCommit(id, Number(e.target.value))}
+              // onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
+              onMouseUp={(e) => handleBrightnessCommit(String(e.target.value))}
+              onTouchEnd={(e) => handleBrightnessCommit(String(e.target.value))}
               disabled={!isConnected}
               className="w-full accent-blue-400 disabled:opacity-40"
             />

@@ -2,27 +2,32 @@ import audioSrc from '../../assets/music/tomorrows-here-today.mp3';
 import { scoreRange } from '../geometry';
 import { CONFIG } from '../config';
 
+// NOTE: getMoveById and CRITERION_TO_LIMB are generic (not tied to any one
+// song) and already live in the Baby Shark song file / a shared module.
+// No need to redefine them here — Learn/Compete should keep importing
+// those from wherever they're already exported and just pass this file's
+// `moves` array in.
+
 export const DANCE_MOVES = [
   {
     id: 'salute',
-    label: 'Salute 🫡 (salute with one hand on your hip)',
-    funFact: "The salute pays tribute to Singapore's National Servicemen and defense forces, who form the backbone of the National Day Parade's iconic marching contingents.",
+    label: 'Salute 🫡 (stand tall, salute)',
     ranges: {
+      leftElbow: [155, 180],
       rightElbow: [30, 75],
+      leftShoulder: [0, 20],
       rightShoulder: [70, 110],
-      leftElbow: [70, 130],
-      leftShoulder: [10, 50],
     },
     hints: {
+      leftElbow: { low: 'Keep your left arm straight down by your side', high: 'Relax your left arm slightly' },
       rightElbow: { low: 'Bend your right elbow more for the salute', high: 'Straighten your right elbow a touch' },
+      leftShoulder: { low: 'Lower your left arm down by your side', high: 'Your left arm is lifting too much — keep it down' },
       rightShoulder: { low: 'Raise your right arm up toward your forehead', high: 'Lower your right arm slightly' },
-      leftElbow: { low: 'Bend your left elbow more and bring your hand to your hip', high: 'Relax your left elbow slightly' },
-      leftShoulder: { low: 'Bring your left elbow out to the side, hand on your hip', high: 'Bring your left arm back in toward your hip' },
     },
     target: {
       leftShoulder: { x: 0.42, y: 0.32 }, rightShoulder: { x: 0.58, y: 0.32 },
-      leftElbow: { x: 0.34, y: 0.52 }, rightElbow: { x: 0.64, y: 0.30 },
-      leftWrist: { x: 0.42, y: 0.58 }, rightWrist: { x: 0.56, y: 0.20 },
+      leftElbow: { x: 0.42, y: 0.50 }, rightElbow: { x: 0.64, y: 0.30 },
+      leftWrist: { x: 0.42, y: 0.66 }, rightWrist: { x: 0.56, y: 0.20 },
       leftHip: { x: 0.44, y: 0.62 }, rightHip: { x: 0.56, y: 0.62 },
       leftKnee: { x: 0.44, y: 0.80 }, rightKnee: { x: 0.56, y: 0.80 },
       leftAnkle: { x: 0.44, y: 0.96 }, rightAnkle: { x: 0.56, y: 0.96 },
@@ -32,24 +37,23 @@ export const DANCE_MOVES = [
   },
   {
     id: 'wave',
-    label: 'Wave the Flag 🎉 (hands up by your ears)',
-    funFact: "A true NDP staple! During the parade finale, the entire stadium transforms into a sea of red and white as thousands of spectators wave their flags in unison.",
+    label: 'Wave the Flag 🎉 (both arms overhead)',
     ranges: {
-      leftElbow: [80, 130], rightElbow: [80, 130],
-      leftShoulder: [140, 175], rightShoulder: [140, 175],
-      wristGap: [0.3, 1.0],
+      leftElbow: [90, 140], rightElbow: [90, 140],
+      leftShoulder: [150, 180], rightShoulder: [150, 180],
+      wristGap: [1.5, 4.0],
     },
     hints: {
-      leftElbow: { low: 'Bend your left elbow more, bring your hand near your ear', high: 'Straighten your left elbow a touch' },
-      rightElbow: { low: 'Bend your right elbow more, bring your hand near your ear', high: 'Straighten your right elbow a touch' },
+      leftElbow: { low: 'Bend your left elbow a bit more', high: 'Straighten your left elbow slightly' },
+      rightElbow: { low: 'Bend your right elbow a bit more', high: 'Straighten your right elbow slightly' },
       leftShoulder: { low: 'Reach your left arm further overhead', high: 'Bring your left arm down a touch' },
       rightShoulder: { low: 'Reach your right arm further overhead', high: 'Bring your right arm down a touch' },
-      wristGap: { low: 'Bring your hands a little closer together', high: 'Give your hands a bit more space apart' },
+      wristGap: { low: 'Spread your hands wider apart overhead', high: 'Bring your hands in a little' },
     },
     target: {
       leftShoulder: { x: 0.42, y: 0.32 }, rightShoulder: { x: 0.58, y: 0.32 },
-      leftElbow: { x: 0.28, y: 0.16 }, rightElbow: { x: 0.72, y: 0.16 },
-      leftWrist: { x: 0.34, y: 0.04 }, rightWrist: { x: 0.66, y: 0.04 },
+      leftElbow: { x: 0.30, y: 0.14 }, rightElbow: { x: 0.70, y: 0.14 },
+      leftWrist: { x: 0.20, y: 0.04 }, rightWrist: { x: 0.80, y: 0.04 },
       leftHip: { x: 0.44, y: 0.62 }, rightHip: { x: 0.56, y: 0.62 },
       leftKnee: { x: 0.44, y: 0.80 }, rightKnee: { x: 0.56, y: 0.80 },
       leftAnkle: { x: 0.44, y: 0.96 }, rightAnkle: { x: 0.56, y: 0.96 },
@@ -60,7 +64,6 @@ export const DANCE_MOVES = [
   {
     id: 'swing',
     label: 'Power Swing 💪 (arms swing opposite, legs straight)',
-    funFact: "The song 'Tomorrow's Here Today' is all about looking forward. This dynamic marching move represents Singaporeans stepping confidently together into the future.",
     customScore: (a) => {
       const shoulderAsym = Math.abs(a.leftShoulder - a.rightShoulder);
       const elbowsStraightish = (
@@ -85,28 +88,24 @@ export const DANCE_MOVES = [
     },
   },
   {
-    id: 'push',
-    label: 'Side Extend 👐 (arms stretched straight out to sides)',
-    funFact: "Extending your arms outward symbolizes inclusivity and togetherness, reflecting the timeless national ethos of 'One People, One Nation, One Singapore.'",
+    id: 'clap',
+    label: 'Clap Together 👏 (hands meet at chest)',
     ranges: {
-      leftKnee: [160, 180], rightKnee: [160, 180],
-      leftElbow: [150, 180], rightElbow: [150, 180],
-      leftShoulder: [80, 110], rightShoulder: [80, 110],
-      wristGap: [2.0, 4.0],
+      leftElbow: [60, 110], rightElbow: [60, 110],
+      leftShoulder: [60, 100], rightShoulder: [60, 100],
+      wristGap: [0, 0.4],
     },
     hints: {
-      leftKnee: { low: 'Straighten your left leg a bit', high: 'Relax your left knee slightly' },
-      rightKnee: { low: 'Straighten your right leg a bit', high: 'Relax your right knee slightly' },
-      leftElbow: { low: 'Extend your left arm straight out to the side', high: null },
-      rightElbow: { low: 'Extend your right arm straight out to the side', high: null },
-      leftShoulder: { low: 'Raise your left arm to shoulder height', high: 'Lower your left arm to shoulder height' },
-      rightShoulder: { low: 'Raise your right arm to shoulder height', high: 'Lower your right arm to shoulder height' },
-      wristGap: { low: 'Stretch both arms out wider to the sides', high: null },
+      leftElbow: { low: 'Bend your left elbow a little more', high: 'Straighten your left elbow a bit' },
+      rightElbow: { low: 'Bend your right elbow a little more', high: 'Straighten your right elbow a bit' },
+      leftShoulder: { low: 'Raise your left arm to chest height', high: 'Lower your left arm a touch' },
+      rightShoulder: { low: 'Raise your right arm to chest height', high: 'Lower your right arm a touch' },
+      wristGap: { low: 'Bring your hands together to clap', high: 'Your hands have drifted apart — bring them together' },
     },
     target: {
       leftShoulder: { x: 0.42, y: 0.32 }, rightShoulder: { x: 0.58, y: 0.32 },
-      leftElbow: { x: 0.22, y: 0.32 }, rightElbow: { x: 0.78, y: 0.32 },
-      leftWrist: { x: 0.05, y: 0.32 }, rightWrist: { x: 0.95, y: 0.32 },
+      leftElbow: { x: 0.32, y: 0.36 }, rightElbow: { x: 0.68, y: 0.36 },
+      leftWrist: { x: 0.49, y: 0.34 }, rightWrist: { x: 0.51, y: 0.34 },
       leftHip: { x: 0.44, y: 0.62 }, rightHip: { x: 0.56, y: 0.62 },
       leftKnee: { x: 0.44, y: 0.80 }, rightKnee: { x: 0.56, y: 0.80 },
       leftAnkle: { x: 0.44, y: 0.96 }, rightAnkle: { x: 0.56, y: 0.96 },
@@ -117,7 +116,6 @@ export const DANCE_MOVES = [
   {
     id: 'star',
     label: 'Star Reach ⭐ (big V, feet apart, legs straight)',
-    funFact: "This big finish mirrors the five stars on the Singapore National Flag, which stand for the nation's ideals of democracy, peace, progress, justice, and equality.",
     ranges: {
       leftElbow: [160, 180], rightElbow: [160, 180],
       leftShoulder: [150, 180], rightShoulder: [150, 180],
@@ -144,16 +142,18 @@ export const DANCE_MOVES = [
   },
 ];
 
+// Cycles salute -> wave -> swing -> clap -> star, repeating; each hop moves
+// to a different move so no two consecutive segments are the same.
 const TIMELINE = [
   { id: 'salute-1', moveId: 'salute', start: 0, end: 2.5 },
   { id: 'wave-1', moveId: 'wave', start: 2.5, end: 5 },
   { id: 'swing-1', moveId: 'swing', start: 5, end: 7.5 },
-  { id: 'push-1', moveId: 'push', start: 7.5, end: 10 },
+  { id: 'clap-1', moveId: 'clap', start: 7.5, end: 10 },
   { id: 'star-1', moveId: 'star', start: 10, end: 12.5 },
   { id: 'salute-2', moveId: 'salute', start: 12.5, end: 15 },
   { id: 'wave-2', moveId: 'wave', start: 15, end: 17.5 },
   { id: 'swing-2', moveId: 'swing', start: 17.5, end: 20 },
-  { id: 'push-2', moveId: 'push', start: 20, end: 22.5 },
+  { id: 'clap-2', moveId: 'clap', start: 20, end: 22.5 },
   { id: 'star-2', moveId: 'star', start: 22.5, end: 25 },
   { id: 'salute-3', moveId: 'salute', start: 25, end: 27.5 },
   { id: 'wave-3', moveId: 'wave', start: 27.5, end: 30 },
