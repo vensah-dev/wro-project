@@ -69,7 +69,7 @@ export default function SerialControlPanel({
           checked={transmissionEnabled}
           onChange={(e) => onToggleTransmission(e.target.checked)}
           disabled={!isConnected}
-          className="w-5 h-5 appearance-none border-2 border-gray-300 rounded-full disabled:bg-gray-200 disabled:border-gray-300 checked:bg-white checked:border-pink-500/50 checked:border-7 transition-all duration-200"
+          className="w-5 h-5 appearance-none border-2 border-gray-300 rounded-full disabled:bg-gray-200 disabled:border-gray-300 checked:bg-white checked:border-blue-400/50 checked:border-7 transition-all duration-200"
 
         />
         Send live angles to puppet

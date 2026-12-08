@@ -10,6 +10,8 @@ import indian from './assets/menu-screen-bg/indian.jpg';
 import chinese from './assets/menu-screen-bg/malay.jpg';
 import malay from './assets/menu-screen-bg/chinese.avif';
 import idk from './assets/menu-screen-bg/idk.jpg';
+import logo from './assets/images/Logo banner white.svg';
+
 
 const prListOfImages = [indian, chinese, malay, idk];
 
@@ -78,7 +80,7 @@ export default function MainMenu() {
 
 
     //button tailwind styels
-    const buttonStyle = "rounded-md max-w-xs hover:max-w-sm text-start bg-pink-500/75 px-8 py-4 text-xl font-semibold text-white hover:bg-pink-500/92 active:scale-95 transition-all duration-300 ease-in-out";
+    const buttonStyle = "rounded-md max-w-xs hover:max-w-sm text-start bg-blue-400/75 px-8 py-4 text-xl font-semibold text-white hover:bg-blue-400/92 active:scale-95 transition-all duration-300 ease-in-out";
 
     if (selected === 'play') return <SelectMenu onExit={handleExit} highScore={highScore} setHighScore={setHighScore} cameraRotation={cameraRotation} setCameraRotation={setCameraRotation} />;
     if (selected === 'options') return <OptionsMenu onExit={handleExit} prMode={prMode} setPrMode={setPrMode} cameraRotation={cameraRotation} setCameraRotation={setCameraRotation} />;
@@ -103,11 +105,14 @@ export default function MainMenu() {
             <div className="flex flex-col h-dvh w-dvw px-20 justify-center">
 
                 <div className="flex flex-col text-8xl">
-                    <div className="flex text-pink-500 gap-4 items-end">
-                        Dance <span className="text-5xl">for</span>
-                    </div>
-                    <span className="text-white">Singapore</span>
+                    <img
+                        key={"title logo"}
+                        src={logo}
+                        alt="bg image"
+                        className={`w-[75%] object-cover absolute top-0 left-0 px-20 py-24 transition-opacity duration-1000 ease-in-out`}
+                    />
                 </div>
+
 
                 <div className="flex flex-col gap-4 py-16">
                     <button onClick={() => setSelected("play")} className={buttonStyle}>
@@ -128,7 +133,7 @@ export default function MainMenu() {
 export function SubMenuFooter({menuName, onExit}) {
   return (
       <div className="z-60 flex justify-between w-full items-center bottom-0 px-16 py-8 bg-gray-50 sticky">
-        <div onClick={onExit} className='relative text-2xl font-semibold text-pink-500/75 hover:text-pink-500/50 w-min active:gap-2 gap-0 flex items-center justify-between transition-all duration-150 ease-in-out'>
+        <div onClick={onExit} className='relative text-2xl font-semibold text-blue-400/75 hover:text-blue-400/50 w-min active:gap-2 gap-0 flex items-center justify-between transition-all duration-150 ease-in-out'>
           <div className='relative h-14 aspect-square '>
             <MdOutlineKeyboardArrowLeft className='h-full w-full top-0.5 absolute'/>
           </div>

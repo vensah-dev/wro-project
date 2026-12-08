@@ -142,7 +142,7 @@ export default function EndScreen({ score, windowResults, onRestart, onBack, hig
       {assignedName && (
         <div className="mt-2 flex flex-col items-center gap-1">
           {isNewHighScore && (
-            <div className="text-lg font-bold text-pink-500">New High Score!</div>
+            <div className="text-lg font-bold text-blue-400">New High Score!</div>
           )}
           <div className="text-sm font-semibold text-white">
             Saved automatically as <span className="text-green-400 font-black">{assignedName}</span>
@@ -153,7 +153,7 @@ export default function EndScreen({ score, windowResults, onRestart, onBack, hig
       <div className="mt-3 flex gap-3">
         <button
           onClick={onRestart}
-          className="rounded-full bg-pink-500 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
+          className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
         >
           Dance Again
         </button>

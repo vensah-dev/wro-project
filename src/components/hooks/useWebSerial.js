@@ -46,11 +46,17 @@ export function useWebSerial() {
 
             if(line == "MoveOver:good"){
               setCorrectMoveOverride('good');
-              
-            } else if(line == "MoveOver:perfect"){
-              setCorrectMoveOverride('perfect');
+            } 
 
-            } else if(line == "MoveOver:null"){
+            else if(line == "MoveOver:perfect"){
+              setCorrectMoveOverride('perfect');
+            } 
+
+            else if(line == "MoveOver:miss"){
+              setCorrectMoveOverride('miss');
+            } 
+
+            else if(line == "MoveOver:null"){
               setCorrectMoveOverride(null);
             }
 

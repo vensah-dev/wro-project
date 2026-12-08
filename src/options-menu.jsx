@@ -76,7 +76,7 @@ export default function OptionsMenu({onExit, prMode, setPrMode, cameraRotation, 
               onChange={(e) => setCameraRotation(Number(e.target.value))}
               onMouseUp={(e) => setCameraRotation(Number(e.target.value))}
               onTouchEnd={(e) => setCameraRotation(Number(e.target.value))}
-              className="w-full accent-pink-500 disabled:opacity-40"
+              className="w-full accent-blue-400 disabled:opacity-40"
             />
           </div>
         </div>
@@ -164,7 +164,7 @@ export function PuppetSettings({serial, transmissionEnabled}) {
                 onMouseUp={(e) => handleAngleCommit(id, Number(e.target.value))}
                 onTouchEnd={(e) => handleAngleCommit(id, Number(e.target.value))}
                 disabled={!isConnected}
-                className="w-full accent-pink-500 disabled:opacity-40"
+                className="w-full accent-blue-400 disabled:opacity-40"
               />
             </div>
           ))}
@@ -173,7 +173,7 @@ export function PuppetSettings({serial, transmissionEnabled}) {
         <button
           onClick={() => sendPose(jointAngles)}
           disabled={!isConnected}
-          className="rounded-md bg-pink-500 px-4 py-2 text-xs text-white hover:bg-pink-600 active:scale-95 transition-all duration-300 ease-in-out disabled:opacity-40 disabled:cursor-not-allowed"
+          className="rounded-md bg-blue-400 px-4 py-2 text-xs text-white hover:bg-pink-600 active:scale-95 transition-all duration-300 ease-in-out disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Send Pose
         </button>

@@ -47,7 +47,7 @@ export default function SelectMenu({onExit, highScore, setHighScore, cameraRotat
       <SongSelector SONGS={SONGS} selectedSong = {selectedSong} setSelectedSong= {setSelectedSong} setCurrentImageIndex= {setCurrentImageIndex} />
 
       <div className="flex justify-between w-full h-shrink items-centerself-end absolute bottom-0 px-16 py-8 bg-gray-50">
-        <div onClick={onExit} className='relative text-2xl font-semibold text-pink-500/75 hover:text-pink-500/50 w-min active:gap-2 gap-0 flex items-center justify-between transition-all duration-150 ease-in-out'>
+        <div onClick={onExit} className='relative text-2xl font-semibold text-blue-400/75 hover:text-blue-400/50 w-min active:gap-2 gap-0 flex items-center justify-between transition-all duration-150 ease-in-out'>
           <div className='relative h-14 aspect-square '>
             <MdOutlineKeyboardArrowLeft className='h-full w-full top-0.5 absolute'/>
           </div>
@@ -57,14 +57,8 @@ export default function SelectMenu({onExit, highScore, setHighScore, cameraRotat
 
         <div className="flex gap-4">
           <button
-            onClick={() => setSelectedMode('learn')}
-            className="rounded-md px-8 py-4 text-xl font-semibold text-black transition hover:opacity-50 active:scale-95"
-          >
-            Learn
-          </button>
-          <button
             onClick={() => setSelectedMode('compete')}
-            className="rounded-md bg-pink-500/75 px-8 py-4 text-xl font-semibold text-white transition hover:bg-pink-500/50 active:scale-95"
+            className="rounded-md bg-blue-400/75 px-8 py-4 text-xl font-semibold text-white transition hover:bg-blue-400/50 active:scale-95"
           >
             Compete
           </button>
@@ -138,8 +132,8 @@ export function SongSelector({ SONGS, selectedSong, setSelectedSong, setCurrentI
               hover:w-[75vw] transition-all duration-300 ease-in-out hover:text-white
               ${
                 isSelected
-                  ? 'bg-pink-500/75 w-[60vw] text-white'
-                  : 'bg-pink-500/25 w-[45vw] text-white/50 hover:bg-pink-500/60'
+                  ? 'bg-blue-400/75 w-[60vw] text-white'
+                  : 'bg-blue-400/25 w-[45vw] text-white/50 hover:bg-blue-400/60'
               }
             `}
           >

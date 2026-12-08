@@ -38,6 +38,12 @@ export function useCompeteScoring({ currentTime, currentEntry, confirmedMoveId, 
       tier = 'Good'; 
       points = CONFIG.POINTS_GOOD;
     } 
+    else if (serial.correctMoveOverride === 'miss'){
+      serial.setCorrectMoveOverride(false);
+      console.log("correctMoveOverride from scoring", serial.correctMoveOverride);
+      tier = 'Miss'; 
+      points = CONFIG.POINTS_MISS;
+    } 
     else if (accuracy >= CONFIG.PERFECT_ACCURACY) { tier = 'Perfect!'; points = CONFIG.POINTS_PERFECT; }
     else if (accuracy >= CONFIG.GOOD_ACCURACY) { tier = 'Good'; points = CONFIG.POINTS_GOOD; }
     else { tier = 'Miss'; points = CONFIG.POINTS_MISS; }

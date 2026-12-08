@@ -9,7 +9,7 @@ export default function StartOverlay({ title, onStart, onBack }) {
       </p>
       <button
         onClick={onStart}
-        className="rounded-full bg-pink-500 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
+        className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
       >
         Start Dance-Off
       </button>

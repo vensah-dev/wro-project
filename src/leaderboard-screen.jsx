@@ -76,7 +76,7 @@ export default function LeaderboardScreen({ onExit }) {
                     {entry.score.toLocaleString()} pts
                   </div>
 
-                  <div className={`w-19 h-19 p-4 rounded-sm items-center justify-center flex ${calculateGrade(entry.score).length <= 1 ? "bg-pink-500" : gradeColors.find((x) => x.grade === calculateGrade(entry.score)).colour }`}>
+                  <div className={`w-19 h-19 p-4 rounded-sm items-center justify-center flex ${calculateGrade(entry.score).length <= 1 ? "bg-blue-400" : gradeColors.find((x) => x.grade === calculateGrade(entry.score)).colour }`}>
                     <div className="text-2xl text-center text-white font-extrabold ">{calculateGrade(entry.score).length <= 3 ? calculateGrade(entry.score) : entry.score < 6 ? "P" : "W"}</div>
                   </div>
 

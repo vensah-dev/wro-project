@@ -16,7 +16,7 @@ export default function MoveLorePanel({ expectedMove }) {
       
       {expectedMove.funFact && (
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-pink-500">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
             Lore & History
           </span>
           <p className="text-sm leading-relaxed text-gray-200">
