@@ -98,9 +98,8 @@ export function PuppetSettings({serial, transmissionEnabled}) {
   const globalBrightness = useState(100);
 
   const handleBrightnessCommit = (value) => {
-    serial.sendLine(value.toString());
+    serial.sendLine(value);
   };
-
 
   const [jointAngles, setJointAngles] = useState(
     () => SERVO_CHANNELS.map(() => NEUTRAL_ANGLE_DEG)
@@ -168,8 +167,8 @@ export function PuppetSettings({serial, transmissionEnabled}) {
                 max={180}
                 value={jointAngles[id]}
                 // onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
-                onMouseUp={(e) => handleAngleCommit(id, Number(e.target.value))}
-                onTouchEnd={(e) => handleAngleCommit(id, Number(e.target.value))}
+                onMouseUp={(e) => handleBrightnessCommit(String(e.target.value))}
+                onTouchEnd={(e) => handleBrightnessCommit(String(e.target.value))}
                 disabled={!isConnected}
                 className="w-full accent-blue-400 disabled:opacity-40"
               />
