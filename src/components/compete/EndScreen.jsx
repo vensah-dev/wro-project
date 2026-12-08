@@ -135,7 +135,7 @@ export default function EndScreen({ score, windowResults, onRestart, onBack, hig
       )}
 
       <h2 className="text-2xl font-bold text-gray-300">Dance Complete!</h2>
-      <div className="text-6xl font-extrabold text-pink-400 text-center">{grade}</div>
+      <div className="text-6xl font-extrabold text-blue-300 text-center">{grade}</div>
       <div className="text-xl font-bold text-white">{score} points</div>
       <div className="text-sm text-gray-400">{Math.min(Math.round(avgAccuracy * 200), 100)}% average accuracy</div>
 
@@ -153,7 +153,7 @@ export default function EndScreen({ score, windowResults, onRestart, onBack, hig
       <div className="mt-3 flex gap-3">
         <button
           onClick={onRestart}
-          className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
+          className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-blue-300 active:scale-95"
         >
           Dance Again
         </button>

@@ -10,7 +10,7 @@ export default function LearnCompleteScreen({ onRestart, onExit }) {
       <div className="flex gap-3">
         <button
           onClick={onRestart}
-          className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-pink-400 active:scale-95"
+          className="rounded-full bg-blue-400 px-8 py-3 text-lg font-bold text-white transition hover:bg-blue-300 active:scale-95"
         >
           Practice Again
         </button>

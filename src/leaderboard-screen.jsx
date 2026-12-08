@@ -72,7 +72,7 @@ export default function LeaderboardScreen({ onExit }) {
                   </span>
                 </div>
                 <div className="flex gap-4 items-center justify-center">
-                  <div className="text-xl font-extrabold text-pink-400 w-27 text-right">
+                  <div className="text-xl font-extrabold text-blue-300 w-27 text-right">
                     {entry.score.toLocaleString()} pts
                   </div>
 

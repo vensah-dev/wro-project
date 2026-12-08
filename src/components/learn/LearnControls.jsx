@@ -23,7 +23,7 @@ export default function LearnControls({ isFirst, isLast, suggestNext, onNext, on
       <button
         onClick={onNext}
         className={`rounded-full px-6 py-2 text-sm font-bold text-white transition ${
-          suggestNext ? 'animate-pulse bg-blue-400 hover:bg-pink-400' : 'bg-white/10 hover:bg-white/20'
+          suggestNext ? 'animate-pulse bg-blue-400 hover:bg-blue-300' : 'bg-white/10 hover:bg-white/20'
         }`}
       >
         {isLast ? 'Finish ✓' : 'Next ›'}
