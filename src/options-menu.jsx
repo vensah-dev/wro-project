@@ -95,8 +95,10 @@ export function PuppetSettings({serial, transmissionEnabled}) {
 
   // One angle (0-180) per servo, indexed the same way as SERVO_CHANNELS
   // (0 leftShoulder, 1 rightShoulder, 2 leftElbow, 3 rightElbow, 4 leftHip, 5 rightHip)
-  const globalBrightness = useState(100);
+  const [globalBrightness, setGlobalBrightness] = useState(100);
   const handleBrightnessCommit = (value) => {
+    console.log(`setting brightness to ${value}`);
+    setGlobalBrightness(value);
     serial.sendLine(value);
   };
 
@@ -186,7 +188,7 @@ export function PuppetSettings({serial, transmissionEnabled}) {
               min={0}
               max={100}
               value={globalBrightness}
-              // onChange={(e) => handleAngleDrag(id, Number(e.target.value))}
+              onChange={(e) => handleBrightnessCommit(String(e.target.value))}
               onMouseUp={(e) => handleBrightnessCommit(String(e.target.value))}
               onTouchEnd={(e) => handleBrightnessCommit(String(e.target.value))}
               disabled={!isConnected}
@@ -198,7 +200,7 @@ export function PuppetSettings({serial, transmissionEnabled}) {
         <button
           onClick={() => sendPose(jointAngles)}
           disabled={!isConnected}
-          className="rounded-md bg-blue-400 px-4 py-2 text-xs text-white hover:bg-pink-600 active:scale-95 transition-all duration-300 ease-in-out disabled:opacity-40 disabled:cursor-not-allowed"
+          className="rounded-md bg-blue-400 px-4 py-2 text-xs text-white hover:bg-blue-500 active:scale-95 transition-all duration-300 ease-in-out disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Send Pose
         </button>
