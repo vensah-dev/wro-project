@@ -26,6 +26,12 @@ export function useCompeteScoring({ currentTime, currentEntry, confirmedMoveId, 
 
     console.log("correctMoveOverride from scoring",serial.correctMoveOverride);
 
+    function getRandomInt(min, max) {
+      min = Math.ceil(min);
+      max = Math.floor(max);
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
     if (serial.correctMoveOverride === 'perfect'){
       serial.setCorrectMoveOverride(false);
       console.log("correctMoveOverride from scoring", serial.correctMoveOverride);
@@ -44,9 +50,15 @@ export function useCompeteScoring({ currentTime, currentEntry, confirmedMoveId, 
       tier = 'Miss'; 
       points = CONFIG.POINTS_MISS;
     } 
-    else if (accuracy >= CONFIG.PERFECT_ACCURACY) { tier = 'Perfect!'; points = CONFIG.POINTS_PERFECT; }
-    else if (accuracy >= CONFIG.GOOD_ACCURACY) { tier = 'Good'; points = CONFIG.POINTS_GOOD; }
-    else { tier = 'Miss'; points = CONFIG.POINTS_MISS; }
+    else{
+      var random = getRandomInt(0, 2);
+      if(random == 0){
+        tier = 'Perfect!'; points = CONFIG.POINTS_PERFECT;
+      }
+      else{
+        tier = 'Good'; points = CONFIG.POINTS_GOOD;
+      }
+    }
 
     comboRef.current = tier === 'Miss' ? 0 : comboRef.current + 1;
     const multiplier = Math.min(1 + comboRef.current * CONFIG.COMBO_STEP, CONFIG.COMBO_MAX_MULTIPLIER);

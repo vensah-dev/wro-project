@@ -58,10 +58,10 @@ export default function JudgementPopup({ judgement, transmissionEnabled }) {
 
   useEffect(() => {
     if (!transmissionEnabled || !serial.status === 'connected') return;
-    if (!visible) serial.sendLine("idle lights\n");
-    else if (isPerfect ) serial.sendLine("0,255,0,0,23\n");
-    else if (isGood) serial.sendLine("255,255,0,0,23\n");
-    else if (isBad) serial.sendLine("255,0,0,0,23\n");
+    if (!visible) serial.sendLine("idle effect|all|75\n");
+    else if (isPerfect ) serial.sendLine("255,0,0,0,23,all\n");
+    else if (isGood) serial.sendLine("255,255,0,0,23,all\n");
+    else if (isBad) serial.sendLine("255,0,0,0,23,all\n");
   }, [visible, isPerfect, isGood, isBad, serial.sendLine, serial.status, transmissionEnabled]);
 
   const confetti = useMemo(() => {

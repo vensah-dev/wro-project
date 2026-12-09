@@ -95,18 +95,28 @@ export function PuppetSettings({serial, transmissionEnabled}) {
 
   // One angle (0-180) per servo, indexed the same way as SERVO_CHANNELS
   // (0 leftShoulder, 1 rightShoulder, 2 leftElbow, 3 rightElbow, 4 leftHip, 5 rightHip)
+
+  const isConnected = serial.isSupported && serial.status === 'connected';
+
   const [globalBrightness, setGlobalBrightness] = useState(100);
   const handleBrightnessCommit = (value) => {
+    setGlobalBrightness(value);
+  };
+  const commitBrightnessCommit = (value) => {
     console.log(`setting brightness to ${value}`);
     setGlobalBrightness(value);
-    serial.sendLine(value);
+    sendBrightness(globalBrightness.toString());
   };
+
+  const sendBrightness = useCallback((value) => {
+    if (!transmissionEnabled || !isConnected) return;
+    console.log('[ESP32] sending brightness:', value);
+    serial.sendLine(value.toString());
+  }, [serial, transmissionEnabled, isConnected]);
 
   const [jointAngles, setJointAngles] = useState(
     () => SERVO_CHANNELS.map(() => NEUTRAL_ANGLE_DEG)
   );
-
-  const isConnected = serial.isSupported && serial.status === 'connected';
 
   // Sends the full 6-angle pose line, same wire format puppetAngles.js
   // produces from computeServoAngles() output.
@@ -189,8 +199,8 @@ export function PuppetSettings({serial, transmissionEnabled}) {
               max={100}
               value={globalBrightness}
               onChange={(e) => handleBrightnessCommit(String(e.target.value))}
-              onMouseUp={(e) => handleBrightnessCommit(String(e.target.value))}
-              onTouchEnd={(e) => handleBrightnessCommit(String(e.target.value))}
+              onMouseUp={(e) => commitBrightnessCommit(String(e.target.value))}
+              onTouchEnd={(e) => commitBrightnessCommit(String(e.target.value))}
               disabled={!isConnected}
               className="w-full accent-blue-400 disabled:opacity-40"
             />
