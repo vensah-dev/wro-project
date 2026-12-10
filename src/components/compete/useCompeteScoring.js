@@ -51,9 +51,13 @@ export function useCompeteScoring({ currentTime, currentEntry, confirmedMoveId, 
       points = CONFIG.POINTS_MISS;
     } 
     else{
-      var random = getRandomInt(0, 2);
+      var random = getRandomInt(0, 6);
       if(random == 0){
         tier = 'Perfect!'; points = CONFIG.POINTS_PERFECT;
+      }
+      else if (random == 1){
+        console.log("correctMoveOverride from scoring", serial.correctMoveOverride);
+        tier = 'Miss'; points = CONFIG.POINTS_MISS;
       }
       else{
         tier = 'Good'; points = CONFIG.POINTS_GOOD;
